@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Force &amp; Motion 3D: The Great Escape</title>
+  <meta name="description" content="A bilingual (English / Bahasa Indonesia) 3D cartoon horror-adventure science game about force and motion for Grade 4.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎢</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="gameRoot"></div>
+
+  <!-- effects -->
+  <div id="vignette"></div>
+  <div id="hideOverlay" class="hideOverlay hidden"></div>
+  <div id="fade"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hudTop">
+      <div id="objective" class="hidden"><span class="lbl" data-i18n="hud.objective">Mission</span><span id="objText"></span></div>
+      <div id="compass" class="hidden"><div id="compassArrow">▲</div><span id="compassDist"></span></div>
+    </div>
+    <div id="hudRight">
+      <div id="levelLabel"></div>
+      <div class="tokenBox">🪙 <span id="tokenCount">0 / 0</span></div>
+      <div id="crystals" class="hidden"></div>
+      <div class="hudBtns">
+        <button id="hudJournal" class="iconBtn" data-i18n-title="hud.journal" title="Journal">📘</button>
+        <button id="hudPause" class="iconBtn" data-i18n-title="pause.title" title="Pause">⏸</button>
+      </div>
+    </div>
+    <div id="staminaWrap"><div id="staminaBar"></div></div>
+    <div id="interactHint" class="hidden"></div>
+    <div id="grabHint" class="hidden"></div>
+    <div id="hiddenHint" class="hidden"></div>
+    <div id="tutorialBox" class="hidden"></div>
+    <div id="timerBox" class="hidden"></div>
+    <div id="dangerLabel"></div>
+    <div id="safeLabel"></div>
+    <div id="awareness" class="aw off"></div>
+    <div id="cpFlash"></div>
+    <div id="toasts"></div>
+    <div id="stationPanel" class="hidden"></div>
+  </div>
+
+  <!-- touch controls -->
+  <div id="touchControls" class="hidden">
+    <div id="joystick"><div id="joyKnob"></div></div>
+    <div id="touchBtns">
+      <button id="btnRun" class="tbtn" data-i18n="touch.run">RUN</button>
+      <button id="btnJump" class="tbtn" data-i18n="touch.jump">JUMP</button>
+      <button id="btnUse" class="tbtn big">✋</button>
+    </div>
+    <div id="touchTop"><button id="btnJournal" class="tbtn small">📘</button><button id="btnPause" class="tbtn small">⏸</button></div>
+  </div>
+
+  <!-- language selection -->
+  <div id="langScreen" class="screen hidden">
+    <div class="langBox">
+      <div class="logo">🎢</div>
+      <h1 class="title">FORCE &amp; MOTION 3D<small>THE GREAT ESCAPE</small></h1>
+      <h2>Choose your language · Pilih bahasa</h2>
+      <div class="langBtns">
+        <button class="langBtn" data-lang="en"><span>🇬🇧</span>English</button>
+        <button class="langBtn" data-lang="id"><span>🇮🇩</span>Bahasa Indonesia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- main menu -->
+  <div id="menuScreen" class="screen hidden">
+    <div class="menuBox">
+      <h1 class="title">FORCE &amp; MOTION 3D<small>THE GREAT ESCAPE</small></h1>
+      <p id="menuTagline" class="tagline"></p>
+      <div id="menuButtons"></div>
+    </div>
+  </div>
+
+  <!-- character customization -->
+  <div id="customScreen" class="screen hidden"><div id="customPanel"></div></div>
+
+  <!-- modal -->
+  <div id="modal" class="hidden"><div id="modalBox" class="modalBox"></div></div>
+
+  <div id="jumpscare" class="hidden"></div>
+  <div id="titleCard" class="hidden"></div>
+
+  <div id="loading"><div class="spinner"></div><p>Loading Motion Park… · Memuat Taman Gerak…</p><noscript>Please enable JavaScript.</noscript></div>
+  <div id="errorBox" class="hidden"></div>
+
+  <script>
+    // Friendly message if ES modules are unsupported or the page is opened from file://
+    window.addEventListener('error', function (e) {
+      var b = document.getElementById('errorBox');
+      if (b && e && e.message) { b.classList.remove('hidden'); b.textContent = '⚠️ ' + e.message; }
+    });
+    if (location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = document.getElementById('errorBox');
+        b.classList.remove('hidden');
+        b.textContent = '⚠️ Please run the game from a web server (e.g. GitHub Pages or "python -m http.server"). Browsers block ES modules on file:// pages.';
+      });
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module">
+    // HUD buttons (desktop)
+    document.getElementById('hudJournal').addEventListener('click', function () { window.__game && window.__game.openJournal(); });
+    document.getElementById('hudPause').addEventListener('click', function () { window.__game && window.__game.pause(); });
+  </script>
+</body>
+</html>
